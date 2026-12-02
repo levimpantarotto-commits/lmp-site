@@ -1,0 +1,44 @@
+// Contatos que chegam pelo formulário do site (levimp.com.br).
+// Mais tarde esta tabela pode alimentar a prospecção do Cérebro Vivo;
+// por isso já existe o campo `status`.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+  // ESM para a Vercel Function (package.json tem "type": "module")
+  runtime             = "nodejs"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Contato {
+  id          String   @id @default(cuid())
+  criadoEm    DateTime @default(now()) @map("criado_em")
+  nome        String
+  empresa     String
+  // só dígitos, com DDI: 5511999998888
+  whatsapp    String
+  mensagem    String?
+  // de onde a pessoa veio
+  pagina      String?
+  referrer    String?
+  utmSource   String?  @map("utm_source")
+  utmMedium   String?  @map("utm_medium")
+  utmCampaign String?  @map("utm_campaign")
+  utmTerm     String?  @map("utm_term")
+  utmContent  String?  @map("utm_content")
+  userAgent   String?  @map("user_agent")
+  // hash do IP (não o IP), usado só para o limite de envios
+  ipHash      String?  @map("ip_hash")
+  // novo | em_contato | descartado (uso futuro na prospecção)
+  status      String   @default("novo")
+
+  @@index([criadoEm])
+  @@index([ipHash, criadoEm])
+  @@index([whatsapp, criadoEm])
+  @@map("contatos")
+}

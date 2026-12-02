@@ -127,7 +127,8 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B1B2E'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-size='12' font-weight='700' text-anchor='middle' fill='%23F7F5F1'%3ELMP%3C/text%3E%3Ccircle cx='25' cy='8' r='3' fill='%232FD4C4'/%3E%3C/svg%3E"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<!-- v5 (dez/2026): DM Sans em títulos e texto, a mesma fonte das outras páginas da LMP. -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
 <style>
 :root{
   --escuro:#0B1B2E;
@@ -678,6 +679,95 @@ footer a:hover{color:var(--laranja)}
   .etapa{padding-right:14px;padding-bottom:30px}
   .etapa.mao::after,.etapa.auto::after{top:auto;bottom:7px;right:10px;transform:none}
 }
+
+/* ================= v5 (dez/2026): tipografia, prova social e contato =================
+   DM Sans em tudo (titulo e texto), a mesma das outras paginas da LMP.
+   Hierarquia mais clara: rotulo pequeno, titulo forte, texto de apoio em
+   cinza, e mais respiro entre os blocos. Paleta da casa sem mudanca. */
+:root{--display:'DM Sans',system-ui,sans-serif;--body:'DM Sans',system-ui,sans-serif;--erro:#C2381C}
+body{font-size:16.5px;letter-spacing:-.005em}
+h1,h2,h3{font-variation-settings:normal;font-optical-sizing:auto;letter-spacing:-.025em}
+h1{font-weight:700;letter-spacing:-.032em;line-height:1.02}
+h2{font-weight:700;letter-spacing:-.028em;line-height:1.08}
+.rotulo,.selo{letter-spacing:.12em}
+.lede{line-height:1.62}
+.marca{letter-spacing:-.05em}
+.btn{letter-spacing:-.01em}
+/* o celular de fundo so' cabe inteiro em tela bem larga; antes disso
+   aparecia cortado atras do laudo, com cara de defeito */
+@media(max-width:1599px){.fone{display:none}}
+@media(max-width:600px){.selo{font-size:11px;letter-spacing:.08em;padding:6px 12px}}
+
+/* ---- prova social: quem ja' tem sistema ou site da LMP no ar ---- */
+.secao.clientes{background:#EFEBE4;padding-top:clamp(44px,5.5vw,72px);padding-bottom:clamp(8px,1.5vw,20px)}
+.clientes-topo{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap;margin-bottom:22px}
+.clientes-topo p{font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.clientes-topo a{font-size:15px;font-weight:600;color:var(--ink);transition:color .2s}
+.clientes-topo a:hover{color:var(--laranja)}
+.clientes-lista{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  border-top:1px solid var(--linha);border-left:1px solid var(--linha)}
+.clientes-lista li{display:flex;flex-direction:column;gap:3px;padding:22px 22px 24px;
+  border-right:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.clientes-lista b{font-size:clamp(17px,1.55vw,21px);font-weight:700;letter-spacing:-.03em;color:var(--ink);line-height:1.2}
+.clientes-lista span{font-size:13.5px;color:var(--ink-soft)}
+@media(max-width:760px){.clientes-lista{grid-template-columns:repeat(2,minmax(0,1fr))}.clientes-lista li{padding:18px 16px 20px}}
+
+/* ---- bloco final: texto + WhatsApp de um lado, formulario do outro ---- */
+/* o fundo animado da caixa passa das bordas; com "hidden" o foco num campo
+   rolava a caixa para o lado. "clip" corta sem permitir rolagem. */
+.final .caixa{overflow:clip}
+.final .conteudo{display:grid;gap:clamp(30px,4vw,60px);align-items:center}
+@media(min-width:1000px){.final .conteudo{grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr)}}
+.final .acoes{margin-top:30px}
+.form-contato{position:relative;display:grid;gap:14px;background:var(--paper);color:var(--ink);
+  border-radius:20px;padding:clamp(22px,2.6vw,34px);
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.12)}
+.fc-topo{margin-bottom:4px}
+.fc-topo h3{font-size:clamp(20px,1.8vw,24px);font-weight:700;letter-spacing:-.03em;color:var(--ink);line-height:1.15}
+.fc-topo p{margin-top:5px;font-size:14.5px;color:var(--ink-soft)}
+.fc-campo{display:grid;gap:6px}
+.fc-campo label{font-size:13.5px;font-weight:600;color:var(--ink)}
+.fc-campo label em{font-style:normal;font-weight:500;color:var(--ink-soft);margin-left:4px}
+.form-contato input,.form-contato textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;
+  border:1px solid rgba(20,28,38,.17);border-radius:12px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+.form-contato textarea{resize:vertical;min-height:86px;line-height:1.45}
+.form-contato input::placeholder{color:rgba(20,28,38,.36)}
+.form-contato input:focus,.form-contato textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px rgba(47,212,196,.30)}
+.fc-campo.com-erro input,.fc-campo.com-erro textarea{border-color:var(--erro)}
+.fc-erro{font-size:12.5px;color:var(--erro);line-height:1.35}
+.fc-erro:empty{display:none}
+.fc-isca{position:absolute!important;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.fc-enviar{justify-content:center;width:100%;margin-top:4px;border:0;cursor:pointer;font-size:15.5px;padding:15px 24px;
+  background:var(--laranja);color:#fff;box-shadow:0 10px 30px -8px rgba(228,100,28,.6)}
+.fc-enviar:hover{filter:brightness(1.07);transform:translateY(-2px)}
+.fc-enviar:focus-visible{outline:3px solid var(--ciano);outline-offset:3px}
+.fc-enviar[disabled]{opacity:.7;cursor:progress;transform:none}
+.fc-aviso{font-size:14px;line-height:1.45}
+.fc-aviso:empty{display:none}
+.fc-aviso.erro{color:var(--erro)}
+.fc-aviso a{text-decoration:underline;font-weight:600}
+.fc-lgpd{font-size:12.5px;color:var(--ink-soft)}
+.fc-lgpd a{text-decoration:underline}
+.fc-ok{display:grid;gap:10px;padding:8px 0}
+.fc-ok i{width:44px;height:44px;border-radius:50%;background:rgba(18,133,124,.12);display:grid;place-items:center}
+.fc-ok i svg{width:22px;height:22px;stroke:#0E7A6F;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fc-ok h3{font-size:22px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.fc-ok p{font-size:15px;color:var(--ink-soft)}
+.fc-ok a{color:var(--ink);font-weight:600;text-decoration:underline}
+
+/* ---- rodape em colunas ---- */
+footer.rodape{display:block;position:relative;z-index:6;background:var(--paper);
+  padding:clamp(48px,6vw,72px) clamp(18px,4vw,52px) 28px;border-top:1px solid var(--linha);font-size:14px}
+.rodape-grade,.rodape-legal{max-width:1180px;margin:0 auto}
+.rodape-grade{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:32px}
+.rodape-marca p{margin-top:12px;max-width:34ch;color:var(--ink-soft);line-height:1.55}
+.rodape h4{font-family:var(--body);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-bottom:14px}
+.rodape nav{display:flex;flex-direction:column;gap:9px;color:var(--ink-soft)}
+.rodape-legal{margin-top:44px;padding-top:20px;border-top:1px solid var(--linha);font-size:12.5px;color:var(--ink-soft)}
+@media(max-width:600px){.final .caixa{padding:30px 18px 22px}.form-contato{padding:22px 18px}}
+@media(max-width:700px){.rodape-grade{grid-template-columns:1fr 1fr}.rodape-marca{grid-column:1 / -1}}
+@media(min-width:1500px){.rodape-grade,.rodape-legal{max-width:1420px}footer.rodape{padding-left:clamp(44px,4.2vw,96px);padding-right:clamp(44px,4.2vw,96px)}}
+@media(min-width:1800px){.rodape-grade,.rodape-legal{max-width:1640px}}
 </style>
 </head>
 <body>
@@ -689,6 +779,7 @@ footer a:hover{color:var(--laranja)}
     <a href="#diagnostico">O diagnóstico</a>
     <a href="#fluxo">Antes e depois</a>
     <a href="#prova">Resultado</a>
+    <a href="#contato">Contato</a>
     <a class="btn btn-cta" href="https://wa.me/5511996112620?text=Oi%20Levi%2C%20vim%20pelo%20site%20da%20LMP%20e%20quero%20um%20diagn%C3%B3stico%20da%20minha%20opera%C3%A7%C3%A3o." target="_blank" rel="noopener">Pedir diagnóstico</a>
   </div>
 </nav>
@@ -940,6 +1031,28 @@ footer a:hover{color:var(--laranja)}
   </div>
 </section>
 
+<!-- ============================== PROVA SOCIAL ==============================
+     Nomes que já estão públicos no portfolio.html, em texto (sem logo de
+     terceiro). Cada um tem sistema ou site da LMP no ar. -->
+<section class="secao clientes" aria-labelledby="clientesTit">
+  <div class="miolo">
+    <div class="clientes-topo">
+      <p id="clientesTit">Sistemas e sites da LMP no ar para</p>
+      <a href="/portfolio.html">Ver o portfólio <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="clientes-lista">
+      <li><b>Imob8</b><span>SaaS imobiliário</span></li>
+      <li><b>Babolin Imóveis</b><span>bot + CRM</span></li>
+      <li><b>Charles R. Nobre</b><span>alto padrão</span></li>
+      <li><b>JKS Corporation</b><span>consultoria</span></li>
+      <li><b>Laudo Prev</b><span>campanha Meta</span></li>
+      <li><b>RS SOMA</b><span>saúde corporativa</span></li>
+      <li><b>Linda Bella</b><span>moda</span></li>
+      <li><b>Luxúria Imports</b><span>moda masculina</span></li>
+    </ul>
+  </div>
+</section>
+
 <!-- ============================== O DIAGNÓSTICO (a oferta de entrada) ============================== -->
 <section class="secao diag" id="diagnostico">
   <div class="miolo">
@@ -1026,21 +1139,63 @@ footer a:hover{color:var(--laranja)}
 </section>
 
 <!-- ============================== FINAL ============================== -->
-<section class="secao final">
+<section class="secao final" id="contato">
   <div class="caixa">
     <canvas class="campo campo-fim" id="campoFim" aria-hidden="true"></canvas>
     <div class="mesh reserva" aria-hidden="true"><b class="b1"></b><b class="b2"></b><b class="b3"></b></div>
     <div class="conteudo">
-      <p class="rotulo rev" style="color:var(--ciano)">Próximo passo</p>
-      <h2 class="titulo">Me diga o que mais se repete na sua semana. Eu volto com a conta.</h2>
-      <p class="lede rev">A primeira conversa é direta e sem custo: eu escuto a operação e digo se tem vazamento suficiente para justificar o diagnóstico. Se não tiver, eu falo. Implantação mal indicada vira sistema abandonado, e sistema abandonado não indica ninguém.</p>
-      <div class="acoes rev">
-        <a class="btn btn-cta" href="https://wa.me/5511996112620?text=Oi%20Levi%2C%20vim%20pelo%20site%20da%20LMP%20e%20quero%20um%20diagn%C3%B3stico%20da%20minha%20opera%C3%A7%C3%A3o." target="_blank" rel="noopener">
-          Chamar no WhatsApp
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>
-        </a>
-        <span class="obs">Quem responde é o <b>Levi</b>, direto. A IA cuida da rotina. Proposta é conversa.</span>
+      <div class="contato-txt">
+        <p class="rotulo rev" style="color:var(--ciano)">Próximo passo</p>
+        <h2 class="titulo">Me diga o que mais se repete na sua semana. Eu volto com a conta.</h2>
+        <p class="lede rev">A primeira conversa é direta e sem custo: eu escuto a operação e digo se tem vazamento suficiente para justificar o diagnóstico. Se não tiver, eu falo. Implantação mal indicada vira sistema abandonado, e sistema abandonado não indica ninguém.</p>
+        <div class="acoes rev">
+          <a class="btn btn-cta" href="https://wa.me/5511996112620?text=Oi%20Levi%2C%20vim%20pelo%20site%20da%20LMP%20e%20quero%20um%20diagn%C3%B3stico%20da%20minha%20opera%C3%A7%C3%A3o." target="_blank" rel="noopener">
+            Chamar no WhatsApp
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <span class="obs">Quem responde é o <b>Levi</b>, direto. A IA cuida da rotina. Proposta é conversa.</span>
+        </div>
       </div>
+
+      <!-- Formulário: alternativa ao WhatsApp para quem prefere deixar o contato.
+           Grava no Postgres via /api/contato (Vercel Function + Prisma). -->
+      <form class="form-contato rev" id="formContato" novalidate>
+        <div class="fc-topo">
+          <h3>Prefere deixar o contato?</h3>
+          <p>Preencha e o Levi te chama no WhatsApp.</p>
+        </div>
+        <div class="fc-campo">
+          <label for="fc-nome">Seu nome</label>
+          <input id="fc-nome" name="nome" type="text" autocomplete="name" maxlength="80" required/>
+          <small class="fc-erro" data-erro="nome"></small>
+        </div>
+        <div class="fc-campo">
+          <label for="fc-empresa">Empresa</label>
+          <input id="fc-empresa" name="empresa" type="text" autocomplete="organization" maxlength="120" required/>
+          <small class="fc-erro" data-erro="empresa"></small>
+        </div>
+        <div class="fc-campo">
+          <label for="fc-whatsapp">WhatsApp com DDD</label>
+          <input id="fc-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-8888" maxlength="20" required/>
+          <small class="fc-erro" data-erro="whatsapp"></small>
+        </div>
+        <div class="fc-campo">
+          <label for="fc-mensagem">O que mais se repete aí? <em>opcional</em></label>
+          <textarea id="fc-mensagem" name="mensagem" rows="3" maxlength="1000"></textarea>
+          <small class="fc-erro" data-erro="mensagem"></small>
+        </div>
+        <!-- campo-isca: gente não vê; robô preenche -->
+        <div class="fc-isca" aria-hidden="true">
+          <label for="fc-website">Não preencha</label>
+          <input id="fc-website" name="website" type="text" tabindex="-1" autocomplete="off"/>
+        </div>
+        <button class="btn fc-enviar" type="submit">
+          <span>Quero a conversa</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+        <p class="fc-aviso" id="fcAviso" role="status" aria-live="polite"></p>
+        <p class="fc-lgpd">Seus dados são usados só para este contato. <a href="/privacidade.html">Política de privacidade</a>.</p>
+      </form>
     </div>
   </div>
 </section>
@@ -1084,10 +1239,28 @@ footer a:hover{color:var(--laranja)}
   </div>
 </section>
 
-<footer>
-  <a class="marca" href="#">LMP<i style="display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ciano);margin-left:5px"></i></a>
-  <span class="num">Levi Magno Marketing LTDA · CNPJ 51.288.794/0001-71 · Imbituba/SC</span>
-  <span><a href="https://wa.me/5511996112620" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://www.linkedin.com/in/levimp" target="_blank" rel="noopener">LinkedIn</a></span>
+<footer class="rodape">
+  <div class="rodape-grade">
+    <div class="rodape-marca">
+      <a class="marca" href="#">LMP<i style="display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ciano)"></i></a>
+      <p>Diagnóstico e automação com IA para pequenas e médias empresas.</p>
+    </div>
+    <nav aria-label="Site">
+      <h4>Site</h4>
+      <a href="#diagnostico">O diagnóstico</a>
+      <a href="#prova">Resultado</a>
+      <a href="/portfolio.html">Portfólio</a>
+      <a href="#respostas">Perguntas</a>
+    </nav>
+    <nav aria-label="Contato">
+      <h4>Contato</h4>
+      <a href="https://wa.me/5511996112620" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="#contato">Formulário</a>
+      <a href="https://www.linkedin.com/in/levimp" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="/privacidade.html">Privacidade</a>
+    </nav>
+  </div>
+  <p class="rodape-legal">Levi Magno Marketing LTDA · CNPJ 51.288.794/0001-71 · Imbituba/SC</p>
 </footer>
 
 <script src="vendor/gsap.min.js"></script>
@@ -1724,6 +1897,116 @@ gsap.set('.rev', { opacity: 1, y: 0, clipPath: 'none' });
 })();
 
 ScrollTrigger.refresh();
+})();
+</script>
+
+<script>
+/* =====================================================================
+   v5: formulario de contato -> POST /api/contato (Vercel Function + Prisma)
+   Guarda a origem da PRIMEIRA visita da sessao (utm e referrer), para o
+   contato chegar dizendo de onde veio. O WhatsApp continua sendo o caminho
+   principal; isto e' a alternativa.
+   ===================================================================== */
+(function () {
+  'use strict';
+  var CHAVE = 'lmp_origem';
+  var origem;
+  try { origem = JSON.parse(sessionStorage.getItem(CHAVE) || 'null'); } catch (e) { origem = null; }
+  var q = new URLSearchParams(location.search);
+  var temUtm = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].some(function (k) { return q.get(k); });
+  // referrer do proprio site (recarregar, navegar entre paginas) nao e' origem
+  var ref = '';
+  try { if (document.referrer && new URL(document.referrer).host !== location.host) ref = document.referrer; } catch (e) {}
+  if (!origem || temUtm) {
+    origem = { entrada: location.pathname + location.search, referrer: ref || (origem && origem.referrer) || '' };
+    ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(function (k) { if (q.get(k)) origem[k] = q.get(k); });
+    try { sessionStorage.setItem(CHAVE, JSON.stringify(origem)); } catch (e) {}
+  }
+
+  var form = document.getElementById('formContato');
+  if (!form) return;
+  var aviso = document.getElementById('fcAviso');
+  var botao = form.querySelector('.fc-enviar');
+  var rotuloBotao = botao.querySelector('span');
+  var aberto = Date.now();
+  var ZAP = 'https://wa.me/5511996112620?text=Oi%20Levi%2C%20vim%20pelo%20site%20da%20LMP.';
+
+  function erro(campo, msg) {
+    var s = form.querySelector('[data-erro="' + campo + '"]');
+    if (!s) return;
+    s.textContent = msg || '';
+    s.parentElement.classList.toggle('com-erro', !!msg);
+    var inp = s.parentElement.querySelector('input,textarea');
+    if (inp) { if (msg) inp.setAttribute('aria-invalid', 'true'); else inp.removeAttribute('aria-invalid'); }
+  }
+  function limpar() { ['nome','empresa','whatsapp','mensagem'].forEach(function (c) { erro(c, ''); }); aviso.textContent = ''; aviso.className = 'fc-aviso'; }
+
+  // a mesma regra do servidor, so' para avisar antes de enviar
+  function conferir(d) {
+    var e = {};
+    if (d.nome.trim().length < 2) e.nome = 'Escreva o seu nome.';
+    if (d.empresa.trim().length < 2) e.empresa = 'Escreva o nome da empresa.';
+    var n = d.whatsapp.replace(/\D/g, '').replace(/^0+/, '');
+    if (!(n.length >= 10 && n.length <= 13)) e.whatsapp = 'Confira o WhatsApp com DDD, por exemplo (11) 99999-8888.';
+    return e;
+  }
+
+  form.addEventListener('input', function (ev) {
+    var n = ev.target && ev.target.name;
+    if (n) erro(n, '');
+  });
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    limpar();
+    var d = {
+      nome: form.nome.value, empresa: form.empresa.value, whatsapp: form.whatsapp.value,
+      mensagem: form.mensagem.value, website: form.website.value, tempo: Date.now() - aberto,
+      origem: {
+        pagina: location.pathname, referrer: origem.referrer,
+        utm_source: origem.utm_source, utm_medium: origem.utm_medium, utm_campaign: origem.utm_campaign,
+        utm_term: origem.utm_term, utm_content: origem.utm_content,
+      },
+    };
+    var e = conferir(d);
+    if (Object.keys(e).length) {
+      Object.keys(e).forEach(function (c) { erro(c, e[c]); });
+      var primeiro = form.querySelector('[aria-invalid="true"]');
+      if (primeiro) primeiro.focus();
+      return;
+    }
+    botao.disabled = true; rotuloBotao.textContent = 'Enviando…';
+    fetch('/api/contato', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
+      .then(function (res) {
+        if (res.j && res.j.ok) {
+          if (window.gtag) gtag('event', 'generate_lead', { method: 'formulario_site' });
+          var nome = d.nome.trim().split(/\s+/)[0];
+          var ok = document.createElement('div');
+          ok.className = 'fc-ok';
+          ok.innerHTML = '<i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i>' +
+            '<h3></h3><p>O Levi vai te chamar no WhatsApp que você deixou. Se for urgente, <a href="' + ZAP + '" target="_blank" rel="noopener">chame agora</a>.</p>';
+          ok.querySelector('h3').textContent = 'Recebido, ' + nome + '.';
+          ok.setAttribute('tabindex', '-1');
+          form.innerHTML = ''; form.appendChild(ok); ok.focus();
+          return;
+        }
+        if (res.status === 422 && res.j && res.j.erros) {
+          Object.keys(res.j.erros).forEach(function (c) { erro(c, res.j.erros[c]); });
+        } else {
+          aviso.className = 'fc-aviso erro';
+          aviso.innerHTML = '';
+          aviso.appendChild(document.createTextNode((res.j && res.j.erro) || 'Não consegui enviar agora.'));
+          aviso.insertAdjacentHTML('beforeend', ' <a href="' + ZAP + '" target="_blank" rel="noopener">Chamar no WhatsApp</a>');
+        }
+        botao.disabled = false; rotuloBotao.textContent = 'Quero a conversa';
+      })
+      .catch(function () {
+        aviso.className = 'fc-aviso erro';
+        aviso.innerHTML = 'Sem conexão agora. <a href="' + ZAP + '" target="_blank" rel="noopener">Chamar no WhatsApp</a>';
+        botao.disabled = false; rotuloBotao.textContent = 'Quero a conversa';
+      });
+  });
 })();
 </script>
 </body>
