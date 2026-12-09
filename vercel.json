@@ -18,6 +18,22 @@
           "value": "nosniff"
         }
       ]
+    },
+    {
+      "source": "/lemar/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/lemar",
+      "destination": "/lemar/",
+      "permanent": false
     }
   ]
 }
