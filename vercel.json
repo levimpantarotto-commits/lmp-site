@@ -7,6 +7,10 @@
     {
       "source": "/aeropixel",
       "destination": "/aeropixel/index.html"
+    },
+    {
+      "source": "/notarial/:path*",
+      "destination": "https://cartorio-notarial.vercel.app/notarial/:path*"
     }
   ],
   "headers": [
@@ -27,12 +31,26 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/notarial/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ],
   "redirects": [
     {
       "source": "/lemar",
       "destination": "/lemar/",
+      "permanent": false
+    },
+    {
+      "source": "/notarial",
+      "destination": "/notarial/",
       "permanent": false
     }
   ]
