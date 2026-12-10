@@ -9,6 +9,10 @@
       "destination": "/aeropixel/index.html"
     },
     {
+      "source": "/notarial/",
+      "destination": "https://cartorio-notarial.vercel.app/notarial/index.html"
+    },
+    {
       "source": "/notarial/:path*",
       "destination": "https://cartorio-notarial.vercel.app/notarial/:path*"
     }
